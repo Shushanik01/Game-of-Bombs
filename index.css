@@ -1,0 +1,232 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 20px;
+ }
+
+ .game-header {
+     text-align: center;
+     margin-bottom: 30px;
+     color: white;
+ }
+
+ .game-header h1 {
+     font-size: 2.5rem;
+     margin-bottom: 10px;
+     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+ }
+
+ .game-info {
+     display: flex;
+     gap: 30px;
+     margin-bottom: 20px;
+     color: white;
+     font-size: 1.2rem;
+ }
+
+ .info-item {
+     background: rgba(255, 255, 255, 0.2);
+     padding: 10px 20px;
+     border-radius: 10px;
+     backdrop-filter: blur(10px);
+ }
+
+ .game-container {
+     background: rgba(255, 255, 255, 0.15);
+     backdrop-filter: blur(15px);
+     border-radius: 20px;
+     padding: 30px;
+     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+     border: 1px solid rgba(255, 255, 255, 0.2);
+ }
+
+ .game-grid {
+     display: grid;
+     grid-template-columns: repeat(10, 1fr);
+     grid-gap: 3px;
+     max-width: 500px;
+     margin: 0 auto;
+ }
+
+ .cell {
+     width: 45px;
+     height: 45px;
+     background: linear-gradient(145deg, #f0f0f0, #d0d0d0);
+     border: none;
+     border-radius: 8px;
+     cursor: pointer;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-weight: bold;
+     font-size: 1rem;
+     transition: all 0.2s ease;
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+     position: relative;
+     overflow: hidden;
+ }
+
+ .cell:hover:not(.revealed):not(.flagged) {
+     transform: translateY(-2px);
+     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+     background: linear-gradient(145deg, #ffffff, #e0e0e0);
+ }
+
+ .cell.revealed {
+     background: linear-gradient(145deg, #e8e8e8, #c8c8c8);
+     cursor: default;
+     transform: scale(0.95);
+ }
+
+ .cell.bomb {
+     background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+     color: white;
+     animation: explode 0.3s ease-out;
+ }
+
+ .cell.safe {
+     background: linear-gradient(145deg, #51cf66, #40c057);
+     color: white;
+ }
+
+ .cell.warning {
+     background: linear-gradient(145deg, #ffd43b, #fab005);
+     color: #333;
+ }
+
+ .cell.flagged {
+     background: linear-gradient(145deg, #ff8cc8, #ff6b9d);
+     color: white;
+     pointer-events: none;
+ }
+
+ .cell.flagged::before {
+     content: '🚩';
+     font-size: 1.2rem;
+ }
+
+ .number-1 {
+     color: #1976d2;
+ }
+
+ .number-2 {
+     color: #388e3c;
+ }
+
+ .number-3 {
+     color: #f57c00;
+ }
+
+ .number-4 {
+     color: #7b1fa2;
+ }
+
+ .number-5 {
+     color: #d32f2f;
+ }
+
+ .number-6 {
+     color: #00796b;
+ }
+
+ .number-7 {
+     color: #5d4037;
+ }
+
+ .number-8 {
+     color: #424242;
+ }
+
+ @keyframes explode {
+     0% {
+         transform: scale(1);
+     }
+
+     50% {
+         transform: scale(1.2);
+     }
+
+     100% {
+         transform: scale(0.95);
+     }
+ }
+
+ @keyframes pulse {
+
+     0%,
+     100% {
+         transform: scale(1);
+     }
+
+     50% {
+         transform: scale(1.05);
+     }
+ }
+
+ .game-controls {
+     margin-top: 20px;
+     text-align: center;
+ }
+
+ .btn {
+     background: linear-gradient(145deg, #4facfe, #00f2fe);
+     color: white;
+     border: none;
+     padding: 12px 24px;
+     border-radius: 25px;
+     cursor: pointer;
+     font-size: 1rem;
+     margin: 0 10px;
+     transition: all 0.3s ease;
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+ }
+
+ .btn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+ }
+
+ .game-over {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: rgba(0, 0, 0, 0.8);
+     display: none;
+     align-items: center;
+     justify-content: center;
+     z-index: 1000;
+ }
+
+ .game-over-content {
+     background: white;
+     padding: 40px;
+     border-radius: 20px;
+     text-align: center;
+     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+ }
+
+ .game-over h2 {
+     font-size: 2rem;
+     margin-bottom: 20px;
+ }
+
+ .win {
+     color: #4caf50;
+ }
+
+ .lose {
+     color: #f44336;
+ }

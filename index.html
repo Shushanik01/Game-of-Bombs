@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="index.css">
+    <script defer src="index.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣
+        Bombs💣
+    </title>
+</head>
+
+<body>
+
+   <div class="game-header">
+        <h1>💣 Բոմբերի Խաղ 💣</h1>
+        <div class="game-info">
+            <div class="info-item">
+                <div>Բոմբեր: <span id="bomb-count">10</span></div>
+            </div>
+            <div class="info-item">
+                <div>Դրոշակներ: <span id="flag-count">0</span></div>
+            </div>
+            <div class="info-item">
+                <div>Ժամանակ: <span id="timer">000</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-grid" id="game-grid"></div>
+        <div class="game-controls">
+            <button class="btn" onclick="startNewGame()">Նոր Խաղ</button>
+            <button class="btn" onclick="toggleFlagMode()">Դրոշակ Ռեժիմ: <span id="flag-mode">Անջատված</span></button>
+        </div>
+    </div>
+
+    <div class="game-over" id="game-over">
+        <div class="game-over-content">
+            <h2 id="game-result"></h2>
+            <p id="game-message"></p>
+            <button class="btn" onclick="startNewGame()">Նորից Խաղալ</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
